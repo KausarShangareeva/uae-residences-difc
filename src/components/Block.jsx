@@ -30,7 +30,6 @@ const Block = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-  const [phoneTouched, setPhoneTouched] = useState(false);
   const [phoneError, setPhoneError] = useState("");
   const [openIndex, setOpenIndex] = useState(0);
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -167,7 +166,6 @@ const Block = () => {
   };
 
   const handlePhoneBlur = () => {
-    setPhoneTouched(true);
     const validation = validatePhoneNumber(formData.phone, selectedCountry.code);
     setPhoneError(getPhoneErrorMessage(validation, selectedCountry));
   };
@@ -179,7 +177,6 @@ const Block = () => {
       ...prev,
       phone: nextPhone,
     }));
-    setPhoneTouched(false);
     setPhoneError("");
   };
 
@@ -194,7 +191,6 @@ const Block = () => {
       selectedCountry.code,
     );
     if (validation.status !== "ok") {
-      setPhoneTouched(true);
       setPhoneError(getPhoneErrorMessage(validation, selectedCountry));
       return;
     }
@@ -222,7 +218,6 @@ const Block = () => {
         question: "",
         contactMethod: "phone",
       });
-      setPhoneTouched(false);
       setPhoneError("");
     }
   };

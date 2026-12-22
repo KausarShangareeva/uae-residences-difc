@@ -54,18 +54,22 @@ const PropertyGallery = () => {
     setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
-  const handleKeyDown = (e) => {
-    if (!lightboxOpen) return;
-
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowRight") nextImage(e);
-    if (e.key === "ArrowLeft") prevImage(e);
-  };
-
   React.useEffect(() => {
+    if (!lightboxOpen) return undefined;
+
+    const handleKeyDown = (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Escape") {
+        setLightboxOpen(false);
+        document.body.style.overflow = "auto";
+      } else if (step) {
+        setCurrentImageIndex((prev) => (prev + step + images.length) % images.length);
+      }
+    };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightboxOpen]);
+  }, [lightboxOpen, images.length]);
 
   return (
     <div

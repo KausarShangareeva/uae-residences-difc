@@ -101,14 +101,10 @@ const Navigation = ({ onOpenConsultation }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setSelectedLang(lang);
-  }, [lang]);
-
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
   };
-  const [selectedLang, setSelectedLang] = useState(() => lang);
+  const selectedLang = lang;
   const [tempLang, setTempLang] = useState("en");
   const [tempCurrency, setTempCurrency] = useState(currency);
   const [tempAreaUnit, setTempAreaUnit] = useState(areaUnit);
@@ -145,7 +141,6 @@ const Navigation = ({ onOpenConsultation }) => {
   };
 
   const handleSave = () => {
-    setSelectedLang(tempLang);
     setLang(tempLang);
     setCurrency(tempCurrency);
     setAreaUnit(tempAreaUnit);
@@ -164,7 +159,6 @@ const Navigation = ({ onOpenConsultation }) => {
   };
 
   const handleMobileApply = () => {
-    setSelectedLang(tempLang);
     setLang(tempLang);
     setCurrency(tempCurrency);
     setAreaUnit(tempAreaUnit);

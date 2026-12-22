@@ -27,7 +27,6 @@ const BrochureDownloadSection = forwardRef((props, ref) => {
   const [isDeliveryOpen, setIsDeliveryOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-  const [phoneTouched, setPhoneTouched] = useState(false);
   const [phoneError, setPhoneError] = useState("");
   const [formData, setFormData] = useState({
     fullName: "",
@@ -147,7 +146,6 @@ const BrochureDownloadSection = forwardRef((props, ref) => {
   };
 
   const handlePhoneBlur = () => {
-    setPhoneTouched(true);
     const validation = validatePhoneNumber(
       formData.phone,
       selectedCountry.code,
@@ -163,7 +161,6 @@ const BrochureDownloadSection = forwardRef((props, ref) => {
       ...prev,
       phone: nextPhone,
     }));
-    setPhoneTouched(false);
     setPhoneError("");
   };
 
@@ -174,7 +171,6 @@ const BrochureDownloadSection = forwardRef((props, ref) => {
       selectedCountry.code,
     );
     if (validation.status !== "ok") {
-      setPhoneTouched(true);
       setPhoneError(getPhoneErrorMessage(validation, selectedCountry));
       return;
     }
@@ -198,7 +194,6 @@ const BrochureDownloadSection = forwardRef((props, ref) => {
         phone: "",
         agreeToUpdates: false,
       });
-      setPhoneTouched(false);
       setPhoneError("");
       setIsDeliveryOpen(true);
     } else {

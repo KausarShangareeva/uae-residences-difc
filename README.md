@@ -75,7 +75,7 @@
 | --------------------- | ---------------------------------- |
 | **Express.js**        | REST API server                    |
 | **PostgreSQL**        | Lead data persistence              |
-| **express-validator** | Server-side form validation        |
+| **express-rate-limit** | Limits form spam                 |
 | **Telegram Bot API**  | Instant lead notifications         |
 
 ### Infrastructure & DevOps
@@ -122,7 +122,8 @@
 
 📂 backend/
   📂 src/
-    server.js                # Express app setup
+    app.js                   # Express app
+    server.js                # Database and start
     db.js                    # PostgreSQL connection & table init
     📂 routes/
       lead.js                # POST /api/leads

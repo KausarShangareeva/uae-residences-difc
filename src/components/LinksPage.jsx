@@ -2,9 +2,10 @@ import { useEffect } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import "./LinksPage.css";
 
+const supportedLangs = ["en", "ru", "ar"];
+
 export default function LinksPage() {
   const { t, lang, setLang } = useLanguage();
-  const supportedLangs = ["en", "ru", "ar"];
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

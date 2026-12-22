@@ -24,7 +24,7 @@ const PropertyHero = ({ onOpenBrochure, onOpenConsultation }) => {
     if (navigator.share) {
       try {
         await navigator.share(shareData);
-      } catch (error) {
+      } catch {
         // User dismissed share sheet
       }
       return;
@@ -35,7 +35,7 @@ const PropertyHero = ({ onOpenBrochure, onOpenConsultation }) => {
         await navigator.clipboard.writeText(url);
         window.alert(t("propertyHero.shareCopied"));
         return;
-      } catch (error) {
+      } catch {
         // fall through
       }
     }
