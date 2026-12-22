@@ -144,8 +144,8 @@
 **1. Clone the repo**
 
 ```bash
-git clone https://github.com/KausarShangareeva/05-Residences-DIFC-Zabeel-District.git
-cd 05-Residences-DIFC-Zabeel-District
+git clone https://github.com/KausarShangareeva/uae-residences-difc.git
+cd uae-residences-difc
 ```
 
 **2. Install frontend dependencies**
