@@ -23,19 +23,15 @@
 
 <br />
 
-</div>
+🌐 **Live demo →** [difc-zabeel.netlify.app](https://difc-zabeel.netlify.app/)
 
----
-
-## 🌐 Demo
-
-Check out the project live: [difc-zabeel.netlify.app](https://difc-zabeel.netlify.app/)
-
----
-
-## 📸 Screenshot
+<br />
 
 ![The Residences DIFC — Zabeel District](public/residense.png)
+
+<br />
+
+</div>
 
 ---
 
@@ -147,7 +143,7 @@ Check out the project live: [difc-zabeel.netlify.app](https://difc-zabeel.netlif
 **1. Clone the repo**
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/KausarShangareeva/05-Residences-DIFC-Zabeel-District.git
 cd 05-Residences-DIFC-Zabeel-District
 ```
 
@@ -179,7 +175,9 @@ Create `backend/.env`:
 DATABASE_URL=postgresql://user:password@host:5432/leads
 TELEGRAM_BOT_TOKEN=your_bot_token
 TELEGRAM_CHAT_ID=your_chat_id
-PORT=4000
+PORT=3001
+FRONTEND_URL=http://localhost:5173
+DATABASE_SSL=true
 ```
 
 ---
