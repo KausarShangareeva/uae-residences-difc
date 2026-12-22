@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import React, { useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import "./PropertyGallery.css";
@@ -63,7 +64,9 @@ const PropertyGallery = () => {
         setLightboxOpen(false);
         document.body.style.overflow = "auto";
       } else if (step) {
-        setCurrentImageIndex((prev) => (prev + step + images.length) % images.length);
+        setCurrentImageIndex(
+          (prev) => (prev + step + images.length) % images.length,
+        );
       }
     };
 
@@ -142,63 +145,65 @@ const PropertyGallery = () => {
       </div>
 
       {/* Lightbox */}
-      {lightboxOpen && (
-        <div className="lightbox" onClick={closeLightbox}>
-          <button className="lightbox-close" onClick={closeLightbox}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M18 6L6 18M6 6L18 18"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
+      {lightboxOpen &&
+        createPortal(
+          <div className="lightbox" onClick={closeLightbox}>
+            <button className="lightbox-close" onClick={closeLightbox}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M18 6L6 18M6 6L18 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
 
-          <button
-            className="lightbox-arrow lightbox-arrow-left"
-            onClick={prevImage}
-          >
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path
-                d="M20 24L12 16L20 8"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+            <button
+              className="lightbox-arrow lightbox-arrow-left"
+              onClick={prevImage}
+            >
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path
+                  d="M20 24L12 16L20 8"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
 
-          <div
-            className="lightbox-content"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={images[currentImageIndex]}
-              alt={`DIFC Zabeel District, Dubai ${currentImageIndex + 1}`}
-            />
-            <div className="lightbox-counter">
-              {currentImageIndex + 1} / {images.length}
+            <div
+              className="lightbox-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={images[currentImageIndex]}
+                alt={`DIFC Zabeel District, Dubai ${currentImageIndex + 1}`}
+              />
+              <div className="lightbox-counter">
+                {currentImageIndex + 1} / {images.length}
+              </div>
             </div>
-          </div>
 
-          <button
-            className="lightbox-arrow lightbox-arrow-right"
-            onClick={nextImage}
-          >
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <path
-                d="M12 8L20 16L12 24"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      )}
+            <button
+              className="lightbox-arrow lightbox-arrow-right"
+              onClick={nextImage}
+            >
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path
+                  d="M12 8L20 16L12 24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
